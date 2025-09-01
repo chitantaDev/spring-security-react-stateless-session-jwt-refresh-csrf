@@ -34,3 +34,11 @@ build/
 INFO.md
 /logs/
 .DS_Store
+./react-secure-login/.idea/
+./react-secure-login/node_modules/
+./react-secure-login/.$react-spring-security-secure-login.drawio.bkp
+./react-spring-security-secure-login.drawio
+./react-secure-login/rentreflect.txt
+./react-secure-login/
+
+/docs/
