@@ -1,0 +1,43 @@
+debug: true  #auto-configuration report
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+application:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY}
+      expiration: ${JWT_EXPIRATION} # 1 day
+      refresh-token:
+        expiration: ${JWT_REFRESH_EXPIRATION} # 7 days
+    csrf:
+      secret-key: ${CSRF_SECRET_KEY}
+      expiration: ${CSRF_EXPIRATION} # 30 minutes
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+        boot:
+          autoconfigure: DEBUG
+
+#Spring Boot Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: conditions
